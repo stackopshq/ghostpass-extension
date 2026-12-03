@@ -21,7 +21,7 @@
     "@stackops/ghostpass-crypto-wasm": "file:vendor/stackops-ghostpass-crypto-wasm-0.0.1.tgz"
   },
   "devDependencies": {
-    "@crxjs/vite-plugin": "^2.0.0-beta.0",
+    "@crxjs/vite-plugin": "^3.0.0",
     "@resvg/resvg-js": "2.6.2",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",
     "@tsconfig/svelte": "^5.0.0",
