@@ -10,6 +10,16 @@
       "groupName": "ci images"
     },
     {
+      "description": "vite and its Svelte plugin move together: the plugin's peer range pins the vite major (plugin 5 wants vite 6, plugin 7 wants vite 8), so a separate MR for either cannot install",
+      "matchPackageNames": ["vite", "@sveltejs/vite-plugin-svelte"],
+      "groupName": "vite"
+    },
+    {
+      "description": "TypeScript 7 is the native port without the JS API: svelte-check 4 crashes on ts.sys (2026-12-03). Lift the cap once svelte-check supports it",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "Minor, patch, pin and digest updates merge themselves once the pipeline is green; majors stay in review",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true,
