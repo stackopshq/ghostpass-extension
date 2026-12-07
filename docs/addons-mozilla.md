@@ -34,7 +34,7 @@ données qu'AMO exige désormais de toute nouvelle extension.
 | Catégories (max. 2) | **Confidentialité et sécurité**, **Autre** |
 | Licence | **Licence personnalisée** : AMO ne propose pas l'Elastic License 2.0 dans sa liste ; coller le texte de `LICENSE` |
 | Site d'assistance | `https://ghostsuite.cloud/ghostpass/` |
-| Adresse d'assistance | `contact@stackops.ch` |
+| Adresse d'assistance | `contact@stackops.fr` |
 | Étiquettes | `password manager`, `self-hosted`, `zero-knowledge`, `autofill`, `privacy` |
 | Paquet | `dist-firefox/`, zippé — voir §6 |
 
@@ -184,7 +184,7 @@ la fermeture du navigateur.
 CE QUI NE QUITTE JAMAIS L'APPAREIL
 Le mot de passe maître et les clés de déchiffrement.
 
-Questions : contact@stackops.ch
+Questions : contact@stackops.fr
 ```
 
 ---

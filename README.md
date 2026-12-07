@@ -8,6 +8,10 @@ Extension **Manifest V3** du gestionnaire **zero-knowledge** GhostPass, pour **C
 **Firefox** et **Safari** (macOS/iOS). Tout le chiffrement a lieu dans le module **WASM** partagé
 avec la web app ; le serveur ne voit que des blobs chiffrés.
 
+Publiée sur le [Chrome Web Store](https://chromewebstore.google.com/detail/ldeejocpdhefmmijcmaopompeieilipl)
+et sur [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ghostpass/) ; les autres apps
+GhostPass sont listées sur [ghostsuite.cloud](https://ghostsuite.cloud/ghostpass/).
+
 > Le cœur crypto étant du WebAssembly, le manifeste déclare une CSP `script-src 'self'
 > 'wasm-unsafe-eval'` (obligatoire en MV3 pour compiler le WASM ; aucun code distant n'est chargé).
 > Le code est écrit une fois (API `chrome.*`, aliasée sur Firefox/Safari) ; seuls quelques réglages
@@ -22,9 +26,10 @@ avec la web app ; le serveur ne voit que des blobs chiffrés.
   déchiffrés dans `chrome.storage.session` (mémoire seule, jamais sur disque, contexts de confiance
   uniquement). **Verrouillage auto** via `chrome.alarms` (délai réglable), à la fermeture du
   navigateur, ou manuel. La session survit au teardown du SW → plus de re-login à chaque ouverture.
-- **Cœur crypto** : dépend de `@stackops/ghostpass-crypto-wasm` publié sur le **registre npm de
-  l'instance Gitea** - plus de dépendance cross-repo `file:`. Tourne aussi dans le SW (autorisé
-  par la CSP).
+- **Cœur crypto** : dépend de `@stackops/ghostpass-crypto-wasm`, **vendoré dans le dépôt**
+  (`vendor/stackops-ghostpass-crypto-wasm-<version>.tgz`, construit depuis le registre npm du
+  projet `ghostpass` sur GitLab ; voir *Prérequis*). Tourne aussi dans le SW (autorisé par la
+  CSP).
 
 ```
 ghostpass-extension/
@@ -89,8 +94,9 @@ Un seul code source, trois cibles de build (le manifeste diffère à la marge se
 
 ## Configuration
 
-Le backend par défaut est `http://localhost:3000` (dev). Pour une instance distante, ouvrir la
-**page d'options** (icône ⚙ du popup, ou `chrome://extensions` → Détails → Options) et saisir son
+Un build de production n'a **aucun backend par défaut** : l'utilisateur saisit l'adresse de son
+serveur. `http://localhost:3000` n'est le défaut qu'en mode développement (`npm run dev`,
+`npm run build:dev`). Pour choisir le serveur, ouvrir la **page d'options** (icône ⚙ du popup, ou `chrome://extensions` → Détails → Options) et saisir son
 URL `https://` : le navigateur demande alors l'autorisation d'accéder à ce domaine
 (`optional_host_permissions`), et l'URL est mémorisée dans `chrome.storage`. Aucune IP n'est codée
 en dur dans le manifeste.
@@ -106,7 +112,7 @@ rien d'autre.
 22 unités sur 548 : à 16 px, la taille à laquelle une icône de barre d'outils est réellement
 regardée, le trait fait six dixièmes de pixel et disparaît. Les icônes viennent donc de
 `assets/logo/ghostpass-icon.svg` — même silhouette, **remplie**, glyphe creusé, tirets détachés
-abandonnés. Les deux SVG sont produits par `tools/brand/ghost_suite.py` (dépôt `apollo-platform`)
+abandonnés. Les deux SVG sont produits par l'outillage de marque interne de la suite Ghost
 et vendorés ici pour que ce dépôt sache refaire ses propres icônes. `npm run icons` régénère les
 PNG ; ne jamais retoucher un PNG à la main.
 
@@ -123,9 +129,9 @@ non dans le navigateur au moment de la soumission.
 
 ## CI
 
-`.gitlab-ci.yml` installe le WASM depuis le registre npm du projet `ghostpass` avec
-`CI_JOB_TOKEN` : `ghostpass` autorise ce projet dans sa liste d'accès des jetons de job (gérée
-dans `gitlab-admin`). Le paquet est publié par le job `publier-wasm` de `ghostpass`.
+`.gitlab-ci.yml` installe le WASM par un simple `npm ci`, depuis l'archive vendorée dans
+`vendor/` : aucun jeton nécessaire. L'archive elle-même vient du job `publier-wasm` de
+`ghostpass` (voir *Prérequis*).
 
 Le job `safari` est **manuel uniquement** : il exige un runner macOS (tag `macos`), que le groupe
 n'héberge pas encore.
